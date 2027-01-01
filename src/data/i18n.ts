@@ -28,7 +28,7 @@ export const navLabels: Record<Lang, Record<PageKey, string>> = {
     cv: "CV",
     research: "Research",
     papers: "Papers",
-    blog: "Blog",
+    blog: "Writing",
     life: "Life",
     now: "Now"
   },
@@ -60,25 +60,25 @@ export const layoutText: Record<Lang, { meta: string; skip: string; navLabel: st
     skip: "Skip to content",
     navLabel: "Primary navigation",
     languageLabel: "Language",
-    footer: "Public notes and academic materials by Yan Zeng. Drafts require human review before publication."
+    footer: "© Yan Zeng · zengy41@uci.edu"
   },
   zh: {
     meta: "哲学、AI 伦理、信任",
     skip: "跳到正文",
     navLabel: "主导航",
     languageLabel: "语言",
-    footer: "Yan Zeng 的公开札记与学术材料。草稿必须经过人工审核后才会发布。"
+    footer: "© Yan Zeng · zengy41@uci.edu"
   },
   ja: {
     meta: "哲学、AI倫理、信頼",
     skip: "本文へ移動",
     navLabel: "メインナビゲーション",
     languageLabel: "言語",
-    footer: "Yan Zeng の公開ノートと学術資料。下書きは人間の確認を経てから公開されます。"
+    footer: "© Yan Zeng · zengy41@uci.edu"
   }
 };
 
-export const navOrder: PageKey[] = ["home", "about", "cv", "research", "papers", "blog", "life", "now"];
+export const navOrder: PageKey[] = ["research", "blog", "cv"];
 
 export function absolutePath(path: string) {
   return `${siteBase}${path.replace(/^\/+/, "")}`;
