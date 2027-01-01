@@ -21,26 +21,22 @@ const latestEssay = canonicalEntries.find((entry) => entry.id.startsWith("essays
 >
   <div class="page">
     <section class="hero" aria-labelledby="home-title">
+      <canvas id="needle-canvas" aria-hidden="true"></canvas>
       <div>
         <p class="eyebrow">PhD Student in Philosophy, University of California, Irvine</p>
         <h1 id="home-title">Yan Zeng</h1>
         <p class="hero__dek">
-          I study how AI systems reshape trust, responsibility, and human agency.
-          This site is both an academic profile and a public notebook for research,
-          writing, projects, and selected reflections.
+          I work on trust, dependence, and responsibility, especially in cases
+          where people rely on AI systems and are expected to answer for the
+          results. I also work on collective forgiveness.
         </p>
         <div class="hero__actions">
           <a class="button" href={`${siteBase}research/`}>Read research notes</a>
-          <a class="button button--secondary" href={`${siteBase}now/`}>See now page</a>
+          <a class="button button--secondary" href="mailto:zengy41@uci.edu">zengy41@uci.edu</a>
         </div>
       </div>
 
       <aside class="hero-preview" aria-label="Featured writing">
-        <div class="hero-preview__chrome" aria-hidden="true">
-          <span class="hero-preview__dot"></span>
-          <span class="hero-preview__dot"></span>
-          <span class="hero-preview__dot"></span>
-        </div>
         {
           latestEssay && (
             <a class="hero-preview__article" href={noteHref(latestEssay.id)}>
@@ -54,29 +50,15 @@ const latestEssay = canonicalEntries.find((entry) => entry.id.startsWith("essays
             </a>
           )
         }
-        <div class="hero-preview__tiles" aria-label="Site themes">
-          <div class="hero-preview__tile"><strong>Research</strong><span>Trust, responsibility, and AI-mediated practices.</span></div>
-          <div class="hero-preview__tile"><strong>Notebook</strong><span>Reviewed essays, logs, projects, and reflections.</span></div>
-          <div class="hero-preview__tile"><strong>Now</strong><span>Current work and public-facing priorities.</span></div>
-        </div>
       </aside>
     </section>
 
     <section class="section" aria-labelledby="areas-title">
-      <h2 id="areas-title">Site Areas</h2>
+      <h2 id="areas-title">Research Interests</h2>
       <div class="section-grid">
-        <article class="panel">
-          <h3>Research</h3>
-          <p>Academic work on trust, dependence, responsibility, AI ethics, and social epistemology.</p>
-        </article>
-        <article class="panel">
-          <h3>Notebook</h3>
-          <p>Reviewed public notes, essays, projects, and reflections that can become durable intellectual assets.</p>
-        </article>
-        <article class="panel">
-          <h3>Now</h3>
-          <p>A short snapshot of current research, writing, and public-facing priorities.</p>
-        </article>
+        <article class="panel"><h3>AI Trust and Responsibility</h3><p>When is it fair to ask someone to trust, supervise, or answer for an AI system?</p></article>
+        <article class="panel"><h3>Epistemology</h3><p>Knowledge, belief, and the norms that govern reliance on others.</p></article>
+        <article class="panel"><h3>Collective Forgiveness</h3><p>Forgiveness and responsibility at the level of groups.</p></article>
       </div>
     </section>
 
@@ -86,3 +68,33 @@ const latestEssay = canonicalEntries.find((entry) => entry.id.startsWith("essays
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  const c = document.getElementById('needle-canvas');
+  if (c && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ctx = c.getContext('2d'); let w,h,t=0;
+    const resize=()=>{w=c.width=c.offsetWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio};
+    resize(); addEventListener('resize',resize);
+    const draw=()=>{ t+=0.004; ctx.clearRect(0,0,w,h);
+      const cx=w*0.72, cy=h*1.55, R=h*1.25;
+      for(let i=0;i<2600;i++){ const a=Math.PI*(0.72+ (i%130)/130*0.56);
+        const rr=R+Math.sin(i*12.9898)*h*0.05;
+        const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr;
+        const order=Math.max(0,1-Math.abs(a-Math.PI*1.0)*2.2);
+        const ang=a+Math.PI/2+(1-order)*Math.sin(i*78.233+t*3)*0.9;
+        const len=(4+order*14)*devicePixelRatio;
+        ctx.strokeStyle=`rgba(${255},${150+order*60|0},${70+order*40|0},${0.12+order*0.75})`;
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(ang)*len,y+Math.sin(ang)*len);ctx.stroke(); }
+      requestAnimationFrame(draw); };
+    draw();
+  }
+</script>
+
+<script>
+  // spotlight hover (Gemini spec): pointer-tracked warm glow on panels
+  document.querySelectorAll('.panel,.content-row').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+      el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+  });
+</script>
