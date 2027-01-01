@@ -70,9 +70,9 @@ const latestEssay = canonicalEntries.find((entry) => entry.id.startsWith("essays
 </BaseLayout>
 
 <script>
-  const c = document.getElementById('needle-canvas');
+  const c = document.getElementById('needle-canvas') as HTMLCanvasElement | null;
   if (c && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const ctx = c.getContext('2d'); let w,h,t=0;
+    const ctx = c.getContext('2d')!; let w = 0, h = 0, t = 0;
     const resize=()=>{w=c.width=c.offsetWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio};
     resize(); addEventListener('resize',resize);
     const draw=()=>{ t+=0.004; ctx.clearRect(0,0,w,h);
@@ -92,8 +92,8 @@ const latestEssay = canonicalEntries.find((entry) => entry.id.startsWith("essays
 
 <script>
   // spotlight hover (Gemini spec): pointer-tracked warm glow on panels
-  document.querySelectorAll('.panel,.content-row').forEach(el=>{
-    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+  document.querySelectorAll<HTMLElement>('.panel,.content-row').forEach(el=>{
+    el.addEventListener('pointermove',(e: PointerEvent)=>{const r=el.getBoundingClientRect();
       el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
       el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
   });
